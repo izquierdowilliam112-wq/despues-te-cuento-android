@@ -1,18 +1,21 @@
 # Después te cuento
 
-App Android nativa de cápsulas de tiempo personales. **Kotlin, Jetpack Compose y Room**. Sin cuentas, conexión a internet, anuncios, analítica ni subida de recuerdos.
+App Android nativa de cápsulas de tiempo personales. Kotlin, Jetpack Compose y Room. Sin cuentas ni conexión: textos, respuestas y adjuntos quedan en el almacenamiento privado del teléfono.
 
-## Fuente del proyecto
-Descarga [`despues-te-cuento-android-source.zip`](despues-te-cuento-android-source.zip), descomprímelo y usa JDK 17 y Android SDK 35:
+## Fuente y compilación
+Descarga [el código fuente v1.0.1](despues-te-cuento-android-source-v1.0.1.zip), descomprímelo y usa JDK 17 + Android SDK 35:
 
 ```sh
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-El APK queda en `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions ejecuta pruebas y compilación en push, pull request y manualmente.
+El APK de depuración queda en `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions ejecuta pruebas y compilación en cada cambio a `main`, pull request o ejecución manual.
 
-## APK pública
-La compilación de prueba se publica en [Releases](https://github.com/izquierdowilliam112-wq/despues-te-cuento-android/releases/latest). Aún no se ha probado en un teléfono real.
+## MVP
+- Crear, editar y borrar cápsulas con fecha en calendario o accesos de 1 semana, 1 mes y 1 año.
+- Foto con vista previa y nota de voz con reproducción, disponibles después del desbloqueo.
+- Respuesta separada a «¿Qué pasó en realidad?»; etiquetas, series, creación de 12 cápsulas mensuales y recorrido comparativo de las entradas ya desbloqueadas.
+- «Sorpréndeme», avisos opcionales sin información privada, exportación individual a `.txt`, copia/restauración ZIP con adjuntos y tema oscuro.
 
-## Privacidad
-Textos, fotos y audios permanecen en el almacenamiento privado del teléfono. No hay permiso de Internet. Los avisos no muestran título ni contenido; Android puede retrasarlos. Las copias ZIP se crean por acción explícita; la restauración no reemplaza tus datos existentes.
+## Privacidad y límites
+No requiere permiso de Internet. Las notificaciones no incluyen contenido y Android puede retrasarlas. La copia individual `.txt` no contiene fotos ni audios; la copia ZIP sí. Las series mensuales crean 12 cápsulas desde la fecha seleccionada. Los datos se pueden perder al desinstalar: guarda una copia ZIP fuera del teléfono. Restaurar es aditivo. La APK de CI es de depuración y aún no se ha probado en un teléfono físico.
