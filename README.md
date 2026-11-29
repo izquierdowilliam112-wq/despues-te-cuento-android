@@ -3,7 +3,7 @@
 App Android nativa de cápsulas de tiempo personales. Kotlin, Jetpack Compose y Room. Sin cuentas ni conexión: textos, respuestas y adjuntos quedan en el almacenamiento privado del teléfono.
 
 ## Fuente y compilación
-Descarga [el código fuente v1.0.1](despues-te-cuento-android-source-v1.0.1.zip), descomprímelo y usa JDK 17 + Android SDK 35:
+Descarga el [código fuente v1.0.1](despues-te-cuento-android-source-v1.0.1a.zip), descomprímelo y usa JDK 17 + Android SDK 35:
 
 ```sh
 ./gradlew testDebugUnitTest assembleDebug
