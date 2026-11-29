@@ -2,16 +2,17 @@ name: Android build and tests
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -29,3 +30,10 @@ jobs:
           name: despues-te-cuento-debug-apk
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish public APK release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 'Después te cuento — ${{ github.ref_name }}'
+          body: 'APK Android nativa de prueba. Compilada con CI; instala bajo tu responsabilidad y conserva una copia de seguridad de tus cápsulas.'
+          files: project/app/build/outputs/apk/debug/app-debug.apk
