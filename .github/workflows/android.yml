@@ -19,7 +19,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir project
-          python3 -m zipfile -e despues-te-cuento-android-source-v1.0.1.zip project
+          python3 -m zipfile -e despues-te-cuento-android-source-v1.0.1a.zip project
           chmod +x project/gradlew
       - name: Run tests
         run: cd project && ./gradlew testDebugUnitTest --no-daemon
