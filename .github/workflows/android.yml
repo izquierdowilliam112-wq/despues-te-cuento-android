@@ -20,8 +20,6 @@ jobs:
           mkdir project
           python3 -m zipfile -e despues-te-cuento-android-source.zip project
           chmod +x project/gradlew
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Run tests
         run: cd project && ./gradlew testDebugUnitTest --no-daemon
       - name: Build APK
